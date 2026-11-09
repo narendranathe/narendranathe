@@ -27,7 +27,7 @@ I run CI/CD through Azure DevOps: the cycle went from 3 months to 14 days. That 
 
 ## Before engineering
 
-At Zomato I worked unit economics across 300 restaurants, where per-order contribution moved from -Rs18 to +Rs2. At udaan I built the BI tracking Rs5 Cr monthly GMV in three months.
+At Zomato I worked unit economics across 300 restaurants, where per-order contribution moved from -Rs18 to +Rs2. At udaan I built the BI tracking Rs5 Cr monthly GMV in three months. I also built reporting datasets with SQL, Python and BigQuery at Zomato, and used SQL, Azure Synapse Analytics, SSIS and SSRS for reporting at udaan.
 
 ## What I write down
 
