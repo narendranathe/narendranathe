@@ -1,41 +1,34 @@
 # Narendranath Edara
 
-Six years in data. CDC refresh cut from 30 minutes to under 8. repo-context-hooks ships on PyPI.
+**Data Engineer at ExponentHR · Dallas, TX**
 
-**[Resume (PDF)](https://narendranathe.github.io/static/resume.pdf)**
+[Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [Email](mailto:edara.narendranath@gmail.com)
 
-## Before you browse
+I started in pricing and demand planning, where a late report meant making a decision with last week’s numbers. Today I design payroll pipelines and lead database releases on a platform with about 400 databases and 70 TB of data.
 
-Start with repo-context-hooks to see how I ship Python: 330+ tests, Sigstore-signed, at [pypi.org/project/repo-context-hooks](https://pypi.org/project/repo-context-hooks). fraud-detection runs on synthetic data, so judge the pipeline design and not the 2% fraud rate.
+Our reports needed fresh data every 15 minutes. A full reload took 30. I switched to SQL Server change data capture and made retries safe. **Refreshes now finish in under eight minutes at 67% lower compute cost.**
 
-Three years in commercial ops taught me what bad data costs. I design for recovery: MTTR under an hour.
+## Two questions you can test
 
-I run CI/CD through Azure DevOps: the cycle went from 3 months to 14 days. That covers 2 data pipeline jobs and 5 deployment pipelines, including the database copydown tool.
+**Can a report balance and still be wrong?** Two feeds agree on $1,000, but one credits $400 to the wrong account. [Change the payment feed](https://narendranathe.github.io/#reconciliation) or [run the SQL checks](https://github.com/narendranathe/narendranathe.github.io/tree/main/examples) for retries, conflicting amounts and late reversals.
 
-## Currently building
+**How would you check an AI assistant’s SQL?** I’m defining join rules across nine business domains for Databricks AI/BI Genie. In a separate [payroll example](https://narendranathe.github.io/#modeling), I tested three queries against six known answers. Two queries looked right until I changed the input. [Inspect the failing cases](https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/evaluate.py).
 
-- I own Payroll CDC end to end: a failed load reruns itself, no manual cleanup.
+Both examples use invented data. The tests evaluate SQL without calling a model.
 
-## The repos, ranked by what they prove
+## How I work with other teams
 
-- **[repo-context-hooks](https://github.com/narendranathe/repo-context-hooks)**: I keep this on PyPI. Agent memory in a checked-in file, zero dependencies, 330+ tests, Sigstore-signed.
-- **[autoapply-ai](https://github.com/narendranathe/autoapply-ai)**: 11 ATS adapters, 40+ endpoints, 355 tests, private.
-- **[tailor-resume](https://github.com/narendranathe/tailor-resume)**: bullets rewritten against a PDF-calibrated budget. 190 tests, PyPI.
-- **[job-scout](https://github.com/narendranathe/job-scout)**: 109 pages, per-scraper circuit breakers. One break costs 1 source.
-- **[fraud-detection-ml-platform](https://github.com/narendranathe/fraud-detection-ml-platform)**: Kafka scoring over 100K synthetic transactions. P99 1.12ms, 100+ TPS.
-- **[FinTune](https://github.com/narendranathe/fintune)**: Mistral-7B QLoRA, PII redaction, drift monitoring. 35+ tests.
+After eight releases, I took ownership of Azure DevOps CI/CD and coordinated sign-off with QA, IT and business owners. Automating reporting deployments helped us shorten the release cycle from three months to 14 days.
 
-## Before engineering
+I also [led a recovery across 15 client databases](https://narendranathe.github.io/#maintenance-recovery). When the first batch filled the transaction log, I worked with IT to free up space and retry the affected loads. We restored reporting with 90 minutes to spare.
 
-At Zomato I worked unit economics across 300 restaurants, where per-order contribution moved from -Rs18 to +Rs2. At udaan I built the BI tracking Rs5 Cr monthly GMV in three months. I also built reporting datasets with SQL, Python and BigQuery at Zomato, and used SQL, Azure Synapse Analytics, SSIS and SSRS for reporting at udaan.
+## Independent projects
 
-## What I write down
+| Project | Engineering question | Code |
+| --- | --- | --- |
+| [Fraud detection](https://github.com/narendranathe/fraud-detection-ml-platform) | Can a score still go missing after duplicate writes are handled? | [Kafka consumer](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/src/data_ingestion/kafka_consumer.py) · [Tests](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/tests/test_consumer.py) |
+| [Portfolio risk analytics](https://github.com/narendranathe/portfolio-risk-analytics) | Which five-second window gets a late market tick? | [Spark job](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py) |
+| [repo-context-hooks](https://github.com/narendranathe/repo-context-hooks) | What should a coding assistant do when handoff notes are missing? | [Fallback tests](https://github.com/narendranathe/repo-context-hooks/blob/main/tests/test_script_degradation.py) · [PyPI](https://pypi.org/project/repo-context-hooks/) |
+| [JobScout](https://github.com/narendranathe/job-scout) | How do you keep a signing bonus out of the salary field? | [Python tests](https://github.com/narendranathe/job-scout/blob/main/backend/tests/test_utils.py) |
 
-Design docs for two attestation systems, PaySchedule and PayHoliday, plus business continuity runbooks and Azure visibility dashboards. New hires read my docs on code spaces, git branch strategy, and work item resolution instead of asking me.
-
-## Credentials and contact
-
-- M.S. Information Science and Technology, Missouri S&T, 4.0 GPA
-- DP-700, Microsoft Certified Fabric Data Engineer Associate
-- Sentiment analysis paper, *Journal of Nonprofit and Public Sector Marketing*, 2025: [doi.org/10.1080/10495142.2025.2525123](https://doi.org/10.1080/10495142.2025.2525123)
-- [narendranathe.github.io](https://narendranathe.github.io) | [substack](https://narendranathe.substack.com) | [linkedin](https://linkedin.com/in/narendranathe) | edara.narendranath@gmail.com
+**Open to senior data engineering and data platform roles.** [Get in touch](mailto:edara.narendranath@gmail.com) · [Research](https://doi.org/10.1080/10495142.2025.2525123) · [Engineering notes](https://narendranathe.substack.com/)
