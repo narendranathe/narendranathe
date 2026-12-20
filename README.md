@@ -1,24 +1,30 @@
 # Narendranath Edara
 
-**Data Engineer at ExponentHR · Dallas, TX**
+**Data Engineer · AI agents and data platforms · Plano, TX**
 
 [Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [Email](mailto:edara.narendranath@gmail.com)
 
-Our payroll reports needed fresh data every 15 minutes, but a full refresh took 30. I switched to SQL Server change data capture so we could load only what changed. Refreshes now take under eight minutes.
+I build data systems for AI agents. At ExponentHR I integrated Model Context Protocol into an employee self-service workflow. I also built a tool for Claude Code that gives developers the table relationships and business definitions they need to review AI-generated SQL.
 
-The harder part was making sure we could trust the results. Customers were often the first to spot missing records or duplicate allocations. I built SQL checks to compare full and incremental loads and worked with our infrastructure team to set up a shared test environment. Now an engineer can add a check by entering a rule in a table.
+## Try the demos
 
-I also lead database releases. One weekend, we had four hours to [rebuild 15 client databases](https://narendranathe.github.io/#maintenance-recovery). I grouped the rebuilds into three batches by workload. When the first batch filled the transaction log, I worked with IT to free up space and reran the affected loads. We had reporting back up in two and a half hours.
+[![A synthetic eight-question benchmark cut document input from 3,856 to 601 tokens while retaining the required sources.](https://narendranathe.github.io/static/og-image.jpg?v=20b3005f)](https://narendranathe.github.io/lab/#context)
 
-## Two examples you can run
+| Run an independent project | Try this | Watch |
+| --- | --- | --- |
+| [Context budget](https://narendranathe.github.io/lab/#context) | Drop the limit from 90 to 60 tokens and see which questions lose a required source. | [20 seconds](https://narendranathe.github.io/static/demos/context.mp4) |
+| [Data quality agent](https://narendranathe.github.io/lab/#agent) | Find the join that turns $960 in sales into $1,280. See how the agent picks a tool and checks the result. | [23 seconds](https://narendranathe.github.io/static/demos/agent.mp4) |
+| [JobScout MCP](https://narendranathe.github.io/lab/#claims) | Replay 20 concurrent claims on one SQLite record and inspect the approval check that follows. | [21 seconds](https://narendranathe.github.io/static/demos/claims.mp4) |
 
-I used invented data for both examples.
+The lab uses synthetic data. [Read the code and reproduce the tests](https://github.com/narendranathe/narendranathe.github.io/tree/main/lab).
 
-[Payment reconciliation](https://narendranathe.github.io/#reconciliation) shows how a report can balance even when $400 goes to the wrong account. The [SQL tests](https://github.com/narendranathe/narendranathe.github.io/tree/main/examples) also cover retries, conflicting amounts and late reversals.
+## Operating a data platform
 
-[Payroll SQL](https://narendranathe.github.io/#modeling) shows how a second deduction can make a paycheck appear twice. I [tested three queries](https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/evaluate.py) against six examples. These tests check the SQL directly without calling an AI model.
+I replaced full reloads with SQL Server change data capture and retry-safe merges. A 30-minute refresh now takes under eight minutes, with 67% lower compute cost. I also automated releases in Azure DevOps and worked with QA, IT and business owners to cut the release cycle from three months to 14 days.
 
-## Independent projects
+One weekend a transaction log filled during a [15-database rebuild](https://narendranathe.github.io/case-studies/postmortems/failed-reload/). I worked with IT to free up space and rerun the affected loads. We restored reporting 90 minutes before the window closed.
+
+## More projects
 
 | Project | What the code does | Code |
 | --- | --- | --- |
@@ -27,4 +33,4 @@ I used invented data for both examples.
 | [repo-context-hooks](https://github.com/narendranathe/repo-context-hooks) | If project notes are missing, the tool suggests how to create them and leaves the repository untouched. | [Fallback tests](https://github.com/narendranathe/repo-context-hooks/blob/main/tests/test_script_degradation.py) · [PyPI](https://pypi.org/project/repo-context-hooks/) |
 | [JobScout](https://github.com/narendranathe/job-scout) | The parser uses nearby words to tell base pay from a signing bonus. | [Python tests](https://github.com/narendranathe/job-scout/blob/main/backend/tests/test_utils.py) |
 
-**Open to senior data engineering and data platform roles.** [Get in touch](mailto:edara.narendranath@gmail.com) · [Research](https://doi.org/10.1080/10495142.2025.2525123) · [Engineering notes](https://narendranathe.substack.com/)
+**Open to data engineering, AI platform and agent infrastructure roles.** [Get in touch](mailto:edara.narendranath@gmail.com) · [Research](https://doi.org/10.1080/10495142.2025.2525123) · [Engineering notes](https://narendranathe.substack.com/)
