@@ -1,4 +1,4 @@
-# Hi, I’m Naren Edara.
+# Hi, I’m Narendranath Edara.
 
 I’m a data engineer at ExponentHR and I live in Plano, Texas. I look after the pipelines behind our reports, work with the people who use them and help get things running again when a load fails.
 
